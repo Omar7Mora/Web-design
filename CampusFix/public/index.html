@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFix · MSA University</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" href="inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="icons.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#requests"><img src="mark.svg" width="38" height="38" alt=""><span>Campus<span>Fix</span></span></a>
+      <nav aria-label="Main">
+        <a id="all-link" href="#requests"><i data-lucide="layout-grid"></i>Requests</a>
+        <a id="mine-link" href="#mine"><i data-lucide="clipboard-list"></i>My requests</a>
+      </nav>
+      <div class="account">
+        <span id="campus"><i data-lucide="landmark"></i>MSA University</span>
+        <span id="identity" hidden></span>
+        <a id="login-link" class="button outline" href="#login"><i data-lucide="log-in"></i>Log in</a>
+        <button id="logout" class="outline" hidden><i data-lucide="log-out"></i>Log out</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <noscript>Enable JavaScript to view CampusFix requests.</noscript>
+    <div id="alert" role="alert"></div>
+    <div id="loading" role="status">Loading CampusFix…</div>
+
+    <section id="browse" hidden>
+      <div class="hero">
+        <h1>Maintenance requests</h1>
+        <p>Report and track maintenance issues across campus.</p>
+        <a class="button primary" href="#report"><i data-lucide="plus"></i>Report a problem</a>
+      </div>
+      <form id="filters" role="search" aria-label="Filter requests">
+        <label class="control search">
+          <i data-lucide="search"></i>
+          <input type="search" name="q" aria-label="Search requests" placeholder="Search requests…">
+        </label>
+        <label class="control">
+          <i data-lucide="building-2"></i>
+          <select name="building" aria-label="Filter by building"><option value="">All buildings</option></select>
+          <i data-lucide="chevron-down"></i>
+        </label>
+        <label class="control">
+          <i data-lucide="layers"></i>
+          <select name="category" aria-label="Filter by category"><option value="">All categories</option></select>
+          <i data-lucide="chevron-down"></i>
+        </label>
+        <label class="control">
+          <i data-lucide="circle-dot"></i>
+          <select name="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+          <i data-lucide="chevron-down"></i>
+        </label>
+      </form>
+      <div class="toolbar">
+        <h2 aria-live="polite"><span id="scope">All requests</span> <span id="count"></span></h2>
+        <button class="link" id="clear" hidden>Clear filters</button>
+        <label class="control sort">
+          <i data-lucide="arrow-down-wide-narrow"></i>
+          <select aria-label="Sort by" id="sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="priority">High priority first</option>
+          </select>
+          <i data-lucide="chevron-down"></i>
+        </label>
+        <div class="views" role="group" aria-label="Layout">
+          <button id="grid" aria-label="Grid view" aria-pressed="true"><i data-lucide="layout-grid"></i></button>
+          <button id="list" aria-label="List view" aria-pressed="false"><i data-lucide="list"></i></button>
+        </div>
+      </div>
+      <div id="results"></div>
+      <div class="empty panel" id="empty" hidden>
+        <i data-lucide="search-x"></i>
+        <h3>No requests found</h3>
+        <p id="empty-message"></p>
+      </div>
+    </section>
+
+    <section id="login" class="narrow" hidden>
+      <a class="back" href="#requests"><i data-lucide="arrow-left"></i>Back to requests</a>
+      <div class="panel">
+        <h1>Log in</h1>
+        <p id="login-intro">Use your CampusFix account to continue.</p>
+        <form id="credentials">
+          <label>Email address<input required type="email" autocomplete="username" name="email" placeholder="name@example.com"></label>
+          <label>Password<input required type="password" autocomplete="current-password" name="password"></label>
+          <button class="primary">Log in <i data-lucide="arrow-right"></i></button>
+        </form>
+        <fieldset class="demo">
+          <legend>Fill with a demo account</legend>
+          <button data-role="student"><i data-lucide="graduation-cap"></i>Student</button>
+          <button data-role="staff"><i data-lucide="wrench"></i>Facility staff</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="report" class="medium" hidden>
+      <a class="back" href="#requests"><i data-lucide="arrow-left"></i>Back to requests</a>
+      <div class="panel">
+        <h1>Report a problem</h1>
+        <p>All fields are required. Reports and staff notes are public.</p>
+        <form id="new-request" novalidate>
+          <label>Title<input required name="title" placeholder="Briefly describe the problem" aria-describedby="title-error">
+            <span class="error" id="title-error"></span></label>
+          <div class="pair">
+            <label>Building<select required name="building" aria-describedby="building-error"><option value="">Choose a building</option></select>
+              <span class="error" id="building-error"></span></label>
+            <label>Room<input required name="room" placeholder="e.g. A-203" aria-describedby="room-error">
+              <span class="error" id="room-error"></span></label>
+          </div>
+          <div class="pair">
+            <label>Category<select required name="category" aria-describedby="category-error"><option value="">Choose a category</option></select>
+              <span class="error" id="category-error"></span></label>
+            <label>Priority<select required name="priority" aria-describedby="priority-error"><option value="">Choose a priority</option></select>
+              <span class="error" id="priority-error"></span></label>
+          </div>
+          <label>Description<textarea required rows="5" name="description" placeholder="Include where and when the issue occurs and who it affects." aria-describedby="description-error"></textarea>
+            <span class="error" id="description-error"></span></label>
+          <div class="actions"><a class="button" href="#requests">Cancel</a><button class="primary">Submit request</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="details" class="medium" hidden>
+      <a class="back" id="back-link" href="#requests"><i data-lucide="arrow-left"></i>Back to requests</a>
+      <article class="panel">
+        <div class="card-top"><span id="reference"></span><span class="badge"></span></div>
+        <h1></h1>
+        <div class="metadata">
+          <span><i data-lucide="map-pin"></i><span id="location"></span></span>
+          <span><i data-lucide="layers"></i><span id="type"></span></span>
+          <span class="priority"><i data-lucide="flag"></i><span></span></span>
+        </div>
+        <p id="description"></p>
+        <form id="advance" hidden>
+          <h2>Update status</h2>
+          <label>Next status<select name="status"></select></label>
+          <label><span id="note-label">Staff note</span><textarea rows="3" name="note" aria-describedby="note-error"></textarea>
+            <span class="error" id="note-error"></span></label>
+          <button class="primary">Save update</button>
+        </form>
+        <button class="danger" id="cancel" hidden>Cancel request</button>
+        <h2 class="history-heading">Status history</h2>
+        <ol id="history"></ol>
+      </article>
+    </section>
+  </main>
+  <dialog aria-labelledby="confirm-heading">
+    <h2 id="confirm-heading">Cancel this request?</h2>
+    <p>This will permanently delete your report and its history.</p>
+    <div class="actions">
+      <button id="keep" autofocus>Keep request</button>
+      <button class="danger" id="delete">Cancel request</button>
+    </div>
+  </dialog>
+  <template id="card">
+    <a class="card" href="#">
+      <div class="card-top">
+        <div class="category"><span class="symbol"></span><span class="name"></span></div>
+        <span class="badge"></span>
+      </div>
+      <div class="summary">
+        <h3></h3>
+        <div class="place"><i data-lucide="map-pin"></i><span></span></div>
+      </div>
+      <div class="card-bottom">
+        <span class="priority"><i data-lucide="flag"></i><span></span></span>
+        <span class="age"><i data-lucide="clock-3"></i><time></time></span>
+      </div>
+    </a>
+  </template>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c1dbff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#396cda"/><stop offset="1" stop-color="#84b5ff"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#72baff"/><stop offset="1" stop-color="#3272e2"/>
+    </linearGradient>
+    <pattern id="windows" width="29" height="40" patternUnits="userSpaceOnUse">
+      <path fill="url(#glass)" d="M4 4h16v28H4z"/>
+      <path d="M4 32V4h16" stroke="#3967b8" stroke-width="2"/>
+      <path d="M12 5v27M4 13h16" stroke="#cfebff"/>
+      <path d="M1 33h22" stroke="white" stroke-width="3"/>
+    </pattern>
+    <pattern id="distant" width="11" height="14" patternUnits="userSpaceOnUse">
+      <path fill="#a3c7fd" d="M3 3h5v8H3z"/>
+    </pattern>
+    <g id="block">
+      <path fill="#c0dcff" d="M0 0h54v140H0z"/>
+      <path fill="url(#distant)" d="M0 0h54v140H0z"/>
+      <path fill="#a5c9ff" d="M54 0l25 11v129H54z"/>
+      <path stroke="#a5c9ff" stroke-width="4" d="M-2 0h58"/>
+    </g>
+    <g id="wing">
+      <path fill="url(#wall)" d="M0 107h182v113H0z"/>
+      <path fill="url(#windows)" d="M0 118h182v99H0z"/>
+      <path fill="#b2d2fd" d="M0 110h182v8H0zM0 156h182v4H0zM0 196h182v4H0z"/>
+      <path fill="#fff" d="M-3 105h187v5H-3z"/>
+      <path fill="#5389e9" d="M-5 101h193v5H-5z"/>
+      <path fill="#7da8ee" d="M147 106h35v114h-16z"/>
+      <path fill="#4f83e0" d="M-3 216h186v6H-3z"/>
+    </g>
+    <g id="pillar">
+      <path fill="#96b9f5" d="M-10 0H9l3 88H-9z"/>
+      <path fill="url(#wall)" d="M-8 3H6l1 82H-9z"/>
+      <path stroke="white" stroke-width="2" d="M-6 5l-1 79"/>
+      <path fill="#ebf6ff" d="M-12 0h23v5h-23zM-11 82H9v5h-20z"/>
+      <path fill="#aacdfd" d="M-10 5H9v3h-19z"/>
+    </g>
+    <g id="tree">
+      <path fill="url(#leaf)" d="M0 0C-20 1-31-7-29-24c1-11 7-12 8-23C-18-64-12-73 0-73s18 10 20 23c2 11 10 16 10 27C30-6 15 2 0 0Z"/>
+      <path stroke="#265bbc" stroke-linecap="round" stroke-width="3" d="M0 32v-82m0 34L-15-31m15 5 12-11"/>
+    </g>
+    <g id="palm">
+      <path fill="#3569c5" d="M-7 121Q3 54-2 0h5q7 67-2 121z"/>
+      <path fill="#2458bd" d="M0 0q32-40 62 0Q37-17 0 4Q25-2 43 18L29 14l3 5Q11 8 1 5Q20 20 10 40Q9 21 0 12Q-7 32-24 42Q-17 20-4 4Q-27 7-51 30Q-45 5-21 1Q-43-4-65 8Q-38-22 0 0"/>
+      <path fill="#4a87ee" d="M2 2q1-37 44-42Q19-29 12-12L10-19 5 4Q38-17 59 13Q25 0 3 6Q28 8 30 37Q14 13-1 6Q-29 11-37 40Q-44 5-6 2Q-30-12-55-4Q-23-23-4-3Q-22-32-40-33Q-10-40 0-5Q-1-28 12-38Q7-16 2 2"/>
+    </g>
+    <g id="shrub">
+      <path d="M0 28q-3-19 13-17c7-19 34-13 33 2q19-10 25 7 12-2 13 8z" fill="currentColor"/>
+    </g>
+    <path id="cloud" fill="#fff" d="M0 30q6-9 18-8Q23 3 45 9q31-25 48 10 20-2 24 11z"/>
+  </defs>
+  <!-- Skyline -->
+  <circle cx="414" cy="139" r="116" fill="#fff" opacity=".25"/>
+  <g opacity=".85">
+    <use href="#cloud" transform="translate(92 59) scale(.9)"/>
+    <use href="#cloud" transform="translate(249 30) scale(.52)"/>
+    <use href="#cloud" transform="translate(531 14) scale(.98)"/>
+    <use href="#cloud" transform="translate(629 77) scale(.7)"/>
+  </g>
+  <path stroke="#5a8edb" stroke-width="1.8" stroke-linecap="round" d="M218 66q7 0 10 5 3-7 10-8m1-18q5 0 8 4 3-5 8-5m218 18q5-1 8 3 2-6 8-7m-381 54q5 0 8 3 2-4 6-4"/>
+  <g opacity=".76">
+    <use href="#block" x="108" y="141"/><use href="#block" x="144" y="118"/>
+    <use href="#block" x="233" y="89"/><use href="#block" x="491" y="79"/>
+    <use href="#block" x="607" y="123"/><use href="#block" x="654" y="106"/>
+  </g>
+  <path d="M0 228q38-29 59-28 13-29 44-21 5-35 53-24l524 24v51H0z" fill="#a4caff"/>
+  <!-- Academic building -->
+  <use href="#wing" x="180"/><use href="#wing" transform="translate(615) scale(-1 1)"/>
+  <path stroke="#3464c1" stroke-width="2.5" d="M397 66V13"/>
+  <circle cx="397" cy="13" r="2.4" fill="#3464c1"/>
+  <path fill="#245bee" d="M398 16c14-6 20 8 36 2v18c-16 7-25-7-36-2z"/>
+  <path fill="#315bb4" d="M301 112h192v108H301z"/>
+  <path fill="url(#glass)" d="M306 113h182v95H306z"/>
+  <path d="M397 138a23 23 0 0 0-23 23v48h46v-48a23 23 0 0 0-23-23" fill="#315db9" stroke="#adcfff" stroke-width="4"/>
+  <path stroke="#8bb7ff" stroke-width="2" d="M397 140v70m-22-48h45m-45 10h45m-35 0v36m24-36v36"/>
+  <path fill="#274fa6" d="M301 108h192v21H301z" opacity=".64"/>
+  <g transform="translate(0 121)">
+    <use href="#pillar" x="309"/><use href="#pillar" x="354"/><use href="#pillar" x="441"/><use href="#pillar" x="486"/>
+  </g>
+  <path fill="url(#wall)" d="m286 103 111-51 111 51-12 3v15H298v-15z"/>
+  <path fill="#9ebff5" d="m318 98 79-34 79 34z"/>
+  <path fill="#c8e1ff" d="m327 98 70-30 70 30z"/>
+  <path stroke="#366cd3" stroke-width="6" stroke-linejoin="round" d="m282 104 115-54 115 54"/>
+  <path stroke="#6899ea" stroke-width="4" d="M287 105h220m-211 15h202"/>
+  <circle cx="397" cy="84" r="13" stroke="#4779d3" stroke-width="3.5" fill="white"/>
+  <path stroke="#4779d3" stroke-linecap="round" stroke-width="2" d="M397 76v8l6 3"/>
+  <path d="M296 208h202v5H296zm-6 7h214v5H290zm-6 7h226v5H284z" fill="#fff"/>
+  <path d="M296 213h202m-208 7h214m-220 7h226" stroke="#749ee8" stroke-width="4"/>
+  <path fill="#9fc8ff" d="M0 228h680v2H0z"/>
+  <!-- Campus gardens -->
+  <use href="#tree" transform="translate(112 201) scale(.7)"/>
+  <use href="#tree" transform="translate(186 196) scale(.96)"/>
+  <use href="#tree" transform="translate(281 205) scale(.6)"/>
+  <use href="#tree" transform="translate(517 205) scale(.75)"/>
+  <use href="#tree" transform="translate(630 193) scale(1.14)"/>
+  <use href="#palm" transform="translate(245 119) scale(.85)"/>
+  <use href="#palm" transform="translate(571 86) scale(-1.2 1.2)"/>
+  <g color="#679ff7">
+    <use href="#shrub" x="70" y="202"/><use href="#shrub" x="229" y="201"/>
+    <use href="#shrub" x="499" y="201"/><use href="#shrub" transform="translate(603 192) scale(1.4)"/>
+  </g>
+  <g color="#3c77dd">
+    <use href="#shrub" transform="translate(123 189) scale(1.5)"/><use href="#shrub" x="195" y="204"/>
+    <use href="#shrub" transform="translate(539 192) scale(1.5)"/>
+    <use href="#shrub" x="629" y="205"/>
+  </g>
+</svg>
