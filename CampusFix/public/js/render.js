@@ -43,7 +43,12 @@ export function showPage() {
   }
   $('#login-link').hidden = $('#campus').hidden = Boolean(user);
   $('#logout').hidden = $('#identity').hidden = !user;
-  $('#identity').textContent = user ? user.name + ' · ' + (user.role === 'staff' ? 'Facility staff' : 'Student') : '';
+  $('#identity').replaceChildren();
+  if (user) {
+    const name = document.createElement('span');
+    name.textContent = user.name + ' · ';
+    $('#identity').append(name, user.role === 'staff' ? 'Facility staff' : 'Student');
+  }
   for (const link of document.querySelectorAll('nav a')) link.removeAttribute('aria-current');
   if (page === 'browse' || page === 'details') {
     $(mine ? '#mine-link' : '#all-link').setAttribute('aria-current', 'page');
@@ -55,7 +60,7 @@ export function showPage() {
   $('#back-link').href = mine ? '#mine' : '#requests';
   document.title = $('#' + page + ' h1').textContent + ' · CampusFix';
   feedback();
-  $('#content').focus({ preventScroll: true });
+  if (location.hash) $('#content').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 

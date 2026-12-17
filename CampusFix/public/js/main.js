@@ -4,6 +4,10 @@ import { $, feedback, setupControls, showPage, renderResults, renderDetails } fr
 
 let pending;
 let timer;
+$('.skip').onclick = event => {
+  event.preventDefault();
+  $('#content').focus();
+};
 
 function clearErrors() {
   state.error = '';

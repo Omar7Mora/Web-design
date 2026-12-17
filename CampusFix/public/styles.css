@@ -16,7 +16,6 @@
   font: 100% Inter, system-ui, sans-serif;
   color: var(--ink);
   background: #f6f8fc;
-  scrollbar-gutter: stable;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -99,9 +98,9 @@ h3 { font-size: 1.1rem; letter-spacing: -.024em; font-weight: 670; }
 p { line-height: 1.55; color: var(--muted); }
 .hero {
   border-radius: 18px;
-  background: url(campus.svg) right bottom / auto 42% no-repeat, linear-gradient(105deg, #e8f1ff 7%, #d7e9ff 88%);
+  background: url(campus.svg) right bottom / auto 118px no-repeat, linear-gradient(105deg, #e8f1ff 7%, #d7e9ff 88%);
   box-shadow: inset 0 0 0 1px #3164c00b;
-  padding: 24px 20px 105px;
+  padding: 24px 20px 123px;
 }
 .hero p { margin: 8px 0 19px; color: #405577; font-size: .92rem; }
 .hero h1 { color: #122752; font-size: clamp(1.52rem, 4.5vw, 2.28rem); }
@@ -235,13 +234,26 @@ dialog { max-width: min(420px, 92%); }
 dialog::backdrop { background: #0d193b70; }
 dialog p { margin: 15px 0 22px; }
 
+@media (max-width: 559px) {
+  #identity { display: block; position: absolute; right: 4%; top: 82px; font-size: .78rem; }
+  #identity span { display: none; }
+  nav { gap: 17px; }
+  nav a { font-size: .85rem; gap: 5px; }
+}
+@media (max-width: 374px) {
+  nav a svg { display: none; }
+  .card { padding-inline: 15px; }
+  .category { gap: 6px; }
+  .symbol { width: 32px; height: 32px; }
+  .badge { font-size: .72rem; }
+}
 @media (min-width: 560px) {
-  .hero { padding: 28px; background-size: auto 61%, cover; background-position: right -85px bottom, center; }
+  .hero { padding: 28px; background-size: 68% auto, cover; background-position: right -45px bottom, center; }
   .hero p { max-width: 50%; }
   .pair { grid-template-columns: 1fr 1fr; }
   #filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #filters .control:last-child { grid-column: auto; }
-  #identity { display: flex; }
+  #identity { display: block; max-width: 145px; font-size: .8rem; }
 }
 @media (min-width: 760px) {
   main.wrap { margin-top: 32px; }
@@ -250,8 +262,9 @@ dialog p { margin: 15px 0 22px; }
   .brand img { width: 38px; height: 38px; }
   nav { margin-left: 48px; order: initial; width: auto; }
   nav a { height: 76px; }
-  .account { gap: 24px; }
-  .hero { padding: 34px 36px; background-size: auto 78%, cover; background-position: right -68px bottom, center; }
+  .account { gap: 12px; }
+  #identity { max-width: 100px; }
+  .hero { padding: 34px 36px; background-size: 59% auto, cover; background-position: right -35px bottom, center; }
   .hero p { font-size: 1rem; margin: 8px 0 23px; }
   .toolbar { margin: 27px 0 16px; gap: 20px; }
   .toolbar h2 { font-size: 1.26rem; }
@@ -261,15 +274,17 @@ dialog p { margin: 15px 0 22px; }
   #filters select { padding-left: 41px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .list .card { flex-direction: row; gap: 22px; align-items: center; position: relative; padding: 18px 20px; }
-  .list .summary { margin: 0; }
+  .list .summary { margin: 0; overflow-wrap: anywhere; }
   .list .card-top { width: 175px; }
   .list .badge { position: absolute; right: 20px; }
   .list .card-bottom { align-items: flex-start; flex-direction: column; padding: 0; border: none; margin-right: 132px; width: 121px; }
 }
 @media (min-width: 960px) {
+  .account { gap: 24px; }
   #campus { display: flex; }
-  .hero { background-size: auto 96%, cover; background-position: right bottom, center; }
-  .hero p { max-width: none; }
+  #identity { max-width: none; font-size: .875rem; }
+  .hero { background-size: 54% auto, cover; background-position: right bottom, center; }
+  .hero p { max-width: 49%; }
   #filters { grid-template-columns: 2.1fr 1fr 1.1fr 1fr; }
   .search { grid-column: auto; }
   #filters select { font-size: .92rem; }
@@ -278,6 +293,7 @@ dialog p { margin: 15px 0 22px; }
 @media (min-width: 1080px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #results { gap: 20px; }
-  .hero { padding: 35px 40px; background-size: auto 100%, cover; }
+  .hero p { max-width: none; }
+  .hero { padding: 35px 40px; background-size: 55% auto, cover; }
   .card { padding: 21px 22px 18px; }
 }

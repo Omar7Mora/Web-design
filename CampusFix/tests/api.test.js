@@ -166,3 +166,11 @@ test('only owners can cancel, only while open, and cancellation removes history'
   await student.delete(base + '/3').expect(409);
   expect(row().status).toBe('In Progress');
 });
+
+test('a failed history insert rolls the status change back with it', () => {
+  const store = require('../server/database').requestStore(db);
+  const original = row();
+  expect(() => store.advance(id, 'In Progress', 'Assigned', -1)).toThrow(/FOREIGN KEY/);
+  expect(row()).toEqual(original);
+  expect(history()).toHaveLength(1);
+});

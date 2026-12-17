@@ -3,7 +3,7 @@ const options = {
   categories: ['Air Conditioning', 'Plumbing', 'IT & Equipment', 'Electrical', 'Furniture', 'Cleaning', 'Other'],
   priorities: ['Low', 'Medium', 'High'],
   statuses: ['Open', 'In Progress', 'Resolved'],
-  roomPattern: '[A-Za-z0-9][A-Za-z0-9 -]{0,19}',
+  roomPattern: '[A-Za-z0-9][A-Za-z0-9 \\-]{0,19}',
   lengths: { title: [5, 90], description: [10, 1500] },
   maxNote: 1000,
   minResolution: 10,
